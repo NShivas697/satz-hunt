@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 6 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:66%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 6 OF 9 ⚓</div>
+    <span class="big-emoji">🎌</span>
+    <h2>The Crew's Doctor!</h2>
+    <div class="q-box"><p>The Straw Hat crew has a doctor who is not human. What creature is he — and what devil fruit transformed him?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. A bear who ate the Paw-Paw Fruit — can repel anything</button>
+      <button class="opt" onclick="ans(this,true)">B. A reindeer who ate the Human-Human Fruit — gained a human mind and heart</button>
+      <button class="opt" onclick="ans(this,false)">C. A fox who ate the Transform-Transform Fruit — copies any creature</button>
+      <button class="opt" onclick="ans(this,false)">D. A raccoon who ate the Soul-Soul Fruit — speaks to animals</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ He is tiny, adorable, and brilliant. Think about what makes him so unique...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">Back to where Sanji rules — but this time you must resist looking where the eyes go naturally. Do not look at the counter. Do not look up. Go low. Very low. There is something in this kitchen that works with heat but does not use a flame. It sits quietly in the lower half of the room. Find what hides near it.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🍳 You're in the kitchen again — but focus only on what's below counter height...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">🔲 The oven sits in the lower cabinet. Look around or beneath it.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>

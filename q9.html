@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 9 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:100%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 9 OF 9 ⚓</div>
+    <span class="big-emoji">🏆</span>
+    <h2>The Final Question!</h2>
+    <div class="q-box"><p>What were the legendary last words of Gol D. Roger — the words spoken at his execution that launched the Great Pirate Era and sent the world into chaos?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. The sea belongs to those brave enough to sail it — go forth and conquer!</button>
+      <button class="opt" onclick="ans(this,true)">B. My treasure? It's yours if you want it — search for it! I left everything in that place!</button>
+      <button class="opt" onclick="ans(this,false)">C. One Piece is real — find it and the world is yours, pirates!</button>
+      <button class="opt" onclick="ans(this,false)">D. I have no regrets. Laugh, and set sail — that is the pirate way.</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ Roger's words changed the entire world. They were an invitation. Think carefully...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🎉 YOU DID IT, CAPTAIN SATZ! 🎉</div>
+      <div style='font-size:15px;line-height:2;color:var(--gold);text-align:center'>
+<div style='font-size:48px;margin-bottom:12px'>🏆</div>
+<strong style='color:white;font-size:22px;font-family:Bebas Neue,cursive;letter-spacing:2px'>CONGRATULATIONS, CAPTAIN SATZ!</strong>
+<br/><br/>
+<span style='color:white'>9 questions. 9 stops. Every clue cracked.</span><br/>
+You navigated this hunt like the Pirate King you truly are. 🏴‍☠️<br/><br/>
+<strong style='color:white'>In honour of your 29th birthday —</strong><br/>
+you have conquered 9 challenges and arrived at your treasure.<br/><br/>
+<span style='font-size:20px'>🎁</span><br/>
+The gift lives inside this very laptop.<br/>
+But here is the twist, Captain —<br/><br/>
+<strong style='color:white;font-size:17px'>you cannot unlock it alone.</strong><br/><br/>
+The password? Only your wife knows it.<br/>
+Go find her. Ask nicely. Maybe even beg a little. 😏<br/><br/>
+Because as every great pirate eventually learns —<br/>
+<em style='color:white'>you can sail the seas, dodge the Marines, and find the treasure...</em><br/>
+<strong style='color:white;font-size:18px'>but it's always the navigator who holds the map. 🗺️</strong><br/><br/>
+<div style='font-size:13px;color:rgba(245,200,66,0.7);margin-top:16px'>
+Happiest 29th Birthday, Captain SATZ. ⚓<br/>
+The greatest adventure isn't on the Grand Line —<br/>it's the life you're building, one day at a time. ❤️
+</div>
+</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🌊 Think about what started the age of pirates in the very first scene of the show...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">💀 Roger's speech was short, world-shaking, and basically said: go find my stuff.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+window.onload=function(){
+  var w=document.createElement('div');
+  w.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:999';
+  document.body.appendChild(w);
+  var c=['#e8191f','#f5c842','#3a8fd6','#ffffff','#ff9800','#e91e8c'];
+  var s=document.createElement('style');
+  s.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}';
+  document.head.appendChild(s);
+  for(var i=0;i<100;i++){
+    var el=document.createElement('div');
+    var d=(1.5+Math.random()*2.5).toFixed(2);
+    var dl=(Math.random()*1).toFixed(2);
+    el.style.cssText='position:absolute;top:-20px;left:'+Math.random()*100+'%;width:'+(7+Math.random()*10)+'px;height:'+(7+Math.random()*10)+'px;background:'+c[Math.floor(Math.random()*c.length)]+';border-radius:'+(Math.random()>.5?'50%':'2px')+';animation:fall '+d+'s ease-in '+dl+'s forwards';
+    w.appendChild(el);
+  }
+  setTimeout(function(){w.remove();},5000);
+};
+</script>
+</body>
+</html>

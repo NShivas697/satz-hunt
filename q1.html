@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 1 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:11%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 1 OF 9 ⚓</div>
+    <span class="big-emoji">🏴‍☠️</span>
+    <h2>The Adventure Begins!</h2>
+    <div class="q-box"><p>What does the 'D.' in Monkey D. Luffy's name stand for, according to the elders who fear it?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. It stands for 'Demon' — a mark of evil</button>
+      <button class="opt" onclick="ans(this,true)">B. Nobody knows — it is called the 'Will of D' and remains a mystery</button>
+      <button class="opt" onclick="ans(this,false)">C. It stands for 'Dragon' after his father</button>
+      <button class="opt" onclick="ans(this,false)">D. It is a noble family title passed down generations</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ Even the World Government fears getting this wrong! Try again...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">You stand where fire breathes without burning the house down — where raw becomes ready and cold becomes comfort. Sanji would feel right at home here. But do not look at the counter, do not open the fridge. Crouch low. Seek the shelf where snacks hide in the dark, waiting to be found.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🍳 Think about where meals are made at home...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">📦 Once you're there — look at the lowest shelf, not the counter.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>

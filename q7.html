@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 7 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:77%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 7 OF 9 ⚓</div>
+    <span class="big-emoji">🔥</span>
+    <h2>Below the Flames!</h2>
+    <div class="q-box"><p>In the Netflix series, what is the name of the map that all pirates and Marines are desperately chasing — and what does it lead to?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. The Log Pose — a compass leading island to island across the Grand Line</button>
+      <button class="opt" onclick="ans(this,false)">B. The Grand Map — drawn by the Pirate King and buried in Loguetown</button>
+      <button class="opt" onclick="ans(this,false)">C. The Grand Line Chart — split between the Seven Warlords</button>
+      <button class="opt" onclick="ans(this,true)">D. A map to the Grand Line — split into pieces, each leading closer to the One Piece</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ This map is what every pirate fights over! Think about the central treasure of the story...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">You have survived kitchens, balconies, desks and dens. Now find the room — or the corner — where the household does its invisible work. Where things go in one state and emerge transformed. The hum of effort. The cycle of clean. Behind a door that does not get opened for leisure — that is where you go next.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🧺 Think about where laundry happens in your home...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">🚪 The washer and dryer — find the storage closet that hides them.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 8 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:88%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 8 OF 9 ⚓</div>
+    <span class="big-emoji">🌀</span>
+    <h2>Almost There, Captain!</h2>
+    <div class="q-box"><p>In the Netflix One Piece, Shanks gives Luffy something precious before sailing away. What is it — and what does Luffy swear in return?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. His sword — Luffy swears to become the world's greatest swordsman</button>
+      <button class="opt" onclick="ans(this,true)">B. His straw hat — Luffy swears to return it once he becomes a great pirate</button>
+      <button class="opt" onclick="ans(this,false)">C. His ship — Luffy swears to sail the Grand Line in his name</button>
+      <button class="opt" onclick="ans(this,false)">D. His devil fruit — Luffy swears to protect everyone he meets</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ It's the most iconic item in the whole series. What sits on Luffy's head?</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">You are one step from the treasure. The final clue waits behind doors that do not swing — they slide. Somewhere in this home is a closet that opens sideways, quietly, revealing what is stored within. But today it holds more than clothes. Slide it open. Step closer. Look for what does not usually live there.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🚪 Think about which closet in your home has sliding doors...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">💻 Open the sliding door closet fully — something has been left there just for you.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>

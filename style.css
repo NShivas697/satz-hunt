@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;900&display=swap');
+:root{--red:#e8191f;--gold:#f5c842;--deep:#060e1c;--cream:#fdf3e3;--green:#4caf50}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--deep);font-family:'Nunito',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(58,143,214,0.13) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(232,25,31,0.11) 0%,transparent 50%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:480px;width:100%;animation:fadeUp 0.55s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.13);border-radius:28px;padding:36px 28px;text-align:center}
+.prog-wrap{width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;margin-bottom:26px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:10px}
+.stop-badge{font-family:'Bebas Neue',cursive;font-size:11px;letter-spacing:5px;color:rgba(245,200,66,0.75);margin-bottom:10px}
+.big-emoji{font-size:62px;display:block;margin-bottom:14px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+h2{font-family:'Bebas Neue',cursive;font-size:clamp(28px,8vw,46px);color:white;text-shadow:3px 3px 0 var(--red);line-height:1.1;margin-bottom:20px}
+.q-box{background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.14);border-radius:18px;padding:20px 18px;margin-bottom:22px}
+.q-box p{font-size:16px;font-weight:700;color:var(--cream);line-height:1.7}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.opt{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.12);border-radius:14px;padding:13px 16px;color:var(--cream);font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s;text-align:left}
+.opt:hover{background:rgba(232,25,31,0.2);border-color:var(--red);color:white;transform:translateX(4px)}
+.opt.correct{background:rgba(76,175,80,0.28);border-color:var(--green);color:#a5d6a7;pointer-events:none}
+.opt.wrong{background:rgba(232,25,31,0.22);border-color:var(--red);color:#ef9a9a;pointer-events:none}
+.opt.dim{pointer-events:none;opacity:0.45}
+.wrong-msg{display:none;color:#ef9a9a;font-size:14px;font-weight:700;margin-bottom:14px;padding:10px 14px;background:rgba(232,25,31,0.15);border-radius:12px}
+.wrong-msg.show{display:block;animation:fadeUp .3s ease both}
+.clue-box{display:none;background:linear-gradient(135deg,rgba(245,200,66,0.18),rgba(232,25,31,0.13));border:1.5px solid rgba(245,200,66,0.55);border-radius:20px;padding:22px 20px;text-align:center;margin-top:4px}
+.clue-box.show{display:block;animation:fadeUp .5s ease both}
+.clue-label{font-family:'Bebas Neue',cursive;font-size:12px;letter-spacing:5px;color:var(--gold);margin-bottom:12px}
+.clue-text{font-size:15px;font-weight:700;color:white;line-height:1.8;margin-bottom:14px}
+.hints{margin-top:14px;text-align:left}
+.hint-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:9px 14px;color:rgba(253,243,227,0.6);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;width:100%;margin-bottom:8px;text-align:left}
+.hint-btn:hover{background:rgba(245,200,66,0.15);border-color:var(--gold);color:var(--gold)}
+.hint-reveal{display:none;background:rgba(245,200,66,0.1);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--gold);line-height:1.6;margin-bottom:8px}
+.hint-reveal.show{display:block;animation:fadeUp .3s ease both}

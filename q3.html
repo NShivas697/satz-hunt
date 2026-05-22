@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 3 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:33%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 3 OF 9 ⚓</div>
+    <span class="big-emoji">🌬️</span>
+    <h2>The Open Sky Stop!</h2>
+    <div class="q-box"><p>Nami has a tattoo on her left shoulder. What does it represent — and what did it replace?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. A world map — replacing a skull she got as a child</button>
+      <button class="opt" onclick="ans(this,true)">B. A pinwheel and a tangerine blossom — replacing Arlong's mark</button>
+      <button class="opt" onclick="ans(this,false)">C. A compass rose — replacing a Marine insignia</button>
+      <button class="opt" onclick="ans(this,false)">D. A mermaid — to remember her home island</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ That mark carries deep pain and love. Think about Nami's past...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">Back inside now. You share a room with someone who planned every step of this. In that room, two people think, two people work — but only one of them designed this entire hunt. Find her space. Not your desk. Hers. Look where she creates, and look carefully — something small is hiding close by.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🛋️ Head to the bedroom — but go to her side of the room...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">🖥️ Check under her desk, behind her monitor, or taped somewhere nearby.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>

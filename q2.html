@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 2 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:22%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 2 OF 9 ⚓</div>
+    <span class="big-emoji">🍽️</span>
+    <h2>Sanji's Domain!</h2>
+    <div class="q-box"><p>What is the name of the pirate crew captained by Monkey D. Luffy?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. The Roger Pirates</button>
+      <button class="opt" onclick="ans(this,true)">B. The Straw Hat Pirates</button>
+      <button class="opt" onclick="ans(this,false)">C. The Whitebeard Pirates</button>
+      <button class="opt" onclick="ans(this,false)">D. The Heart Pirates</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ Luffy's crew is iconic! Sail deeper into your memory...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">Leave the indoors behind. Step into the in-between — neither inside nor outside, where the wind visits freely but the walls stay close. No furniture guards this territory. Look where something small could hide flat against the edges — a place the eye skips over unless you are truly searching.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🌿 This place is open to the sky but still part of your home...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">🔍 Think floor corners or along the railing edge — somewhere flat and easy to miss.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>

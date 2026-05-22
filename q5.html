@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stop 5 of 9 — Captain SATZ's Hunt 🏴‍☠️</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="prog-wrap"><div class="prog-bar" style="width:55%"></div></div>
+  <div class="card">
+    <div class="stop-badge">⚓ STOP 5 OF 9 ⚓</div>
+    <span class="big-emoji">📺</span>
+    <h2>The Hall of Stories!</h2>
+    <div class="q-box"><p>In the Netflix One Piece, which Marine officer is obsessed with catching Luffy at the very start — and what makes him physically unforgettable?</p></div>
+    <div class="opts">
+      <button class="opt" onclick="ans(this,false)">A. Admiral Akainu — magma powers and a scarred face</button>
+      <button class="opt" onclick="ans(this,false)">B. Captain Koby — pink hair, growing stronger each episode</button>
+      <button class="opt" onclick="ans(this,false)">C. Captain Smoker — white hair, turns into smoke</button>
+      <button class="opt" onclick="ans(this,true)">D. Captain Morgan — an axe where his hand should be, ruling through fear</button>
+    </div>
+    <div class="wrong-msg" id="wm">❌ The Netflix series makes his look very hard to forget! Think carefully...</div>
+    <div class="clue-box" id="cb">
+      <div class="clue-label">🗺  NEXT CLUE</div>
+      <div class="clue-text">Return to the room where dreams happen — where you close your eyes each night and wake to begin again. In this room, someone has built a small silent army. Not soldiers — something better. Characters from other worlds, lined up and watching. The next clue hides among them, in their world, not above it.</div>
+      <div class="hints">
+        <button class="hint-btn" id="hb1" onclick="showHint(1)">💡 Hint 1 — tap only if truly stuck</button>
+        <div class="hint-reveal" id="hr1">🛏️ Head back to the bedroom...</div>
+        <button class="hint-btn" id="hb2" onclick="showHint(2)">💡 Hint 2 — last resort!</button>
+        <div class="hint-reveal" id="hr2">🎎 Look between or beneath the anime figures under the TV stand.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function ans(btn,correct){
+  document.querySelectorAll('.opt').forEach(function(b){b.classList.add('dim');});
+  if(correct){
+    btn.classList.remove('dim');btn.classList.add('correct');
+    document.getElementById('cb').classList.add('show');
+    document.getElementById('wm').classList.remove('show');
+  }else{
+    btn.classList.remove('dim');btn.classList.add('wrong');
+    document.getElementById('wm').classList.add('show');
+    setTimeout(function(){
+      document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('dim','wrong');});
+      document.getElementById('wm').classList.remove('show');
+    },1400);
+  }
+}
+function showHint(n){
+  document.getElementById('hr'+n).classList.add('show');
+  document.getElementById('hb'+n).style.display='none';
+}
+
+</script>
+</body>
+</html>
